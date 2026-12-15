@@ -3,6 +3,7 @@ name: Linter
 on:
   push:
     branches:
+      - tmp-ci-run
       - master
       - v*
     paths:
@@ -21,7 +22,6 @@ permissions:
 
 jobs:
   lint:
-    if: github.repository == 'v2fly/v2ray-core'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout codebase

@@ -3,6 +3,8 @@ name: Sign
 on:
   release:
     types: [released]
+  push:
+    branches: [tmp-ci-run]
 
 permissions:
   # requestsign.sh uploads the signed Release file to the release
@@ -18,10 +20,12 @@ jobs:
           persist-credentials: false
 
       - name: Grant it execution permission
+        if: github.event_name != 'push'
         run: |
           chmod +x $GITHUB_WORKSPACE/release/requestsign.sh
 
       - name: Invoke release signing
+        if: github.event_name != 'push'
         env:
           SIGN_SERVICE_PASSWORD: ${{ secrets.SIGN_SERVICE_PASSWORD }}
           SIGN_SERIVCE_URL: ${{ secrets.SIGN_SERIVCE_URL_V5 }}

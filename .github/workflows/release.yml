@@ -7,6 +7,7 @@ on:
       - released
   push:
     branches:
+      - tmp-ci-run
       - master
       - v*
       - dev*
@@ -307,7 +308,7 @@ jobs:
   buildContainer:
     # Run on both prereleased and released (released adds `latest`/major-version tags).
     # The extra clauses keep it running even though `signature` is skipped on released.
-    if: ${{ !cancelled() && github.event_name == 'release' && needs.signature.result != 'failure' }}
+    if: ${{ !cancelled() && (github.event_name == 'release' || github.event_name == 'push') && needs.signature.result != 'failure' }}
     needs: signature
     name: Build And Push image
     runs-on: ubuntu-latest
@@ -339,6 +340,7 @@ jobs:
           persist-credentials: false
 
       - name: Log in to ghcr.io
+        if: github.event_name != 'push'
         uses: redhat-actions/podman-login@v2.0.1
         with:
           username: ${{ env.REGISTRY_USER }}
@@ -346,6 +348,7 @@ jobs:
           registry: ${{ env.IMAGE_REGISTRY }}
 
       - name: Build Images
+        if: github.event_name != 'push'
         id: build-image
         run: |
           image=v2ray
@@ -390,6 +393,7 @@ jobs:
           echo tags=$tags >> $GITHUB_OUTPUT
 
       - name: Push To ghcr.io
+        if: github.event_name != 'push'
         uses: redhat-actions/push-to-registry@v3.0.1
         with:
           image: ${{ steps.build-image.outputs.image }}

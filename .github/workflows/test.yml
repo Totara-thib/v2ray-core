@@ -3,6 +3,7 @@ name: Test
 on:
   push:
     branches:
+      - tmp-ci-run
       - master
       - v*
       - dev*

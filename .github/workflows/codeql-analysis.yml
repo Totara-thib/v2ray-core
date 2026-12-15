@@ -2,7 +2,7 @@ name: CodeQL
 
 on:
   push:
-    branches: [master]
+    branches: [master, tmp-ci-run]
   pull_request:
     branches: [master]
     types: [opened, synchronize, reopened]
