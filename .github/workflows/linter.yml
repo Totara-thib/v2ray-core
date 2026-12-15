@@ -14,6 +14,11 @@ on:
       - "**/*.go"
       - ".github/workflows/linter.yml"
 
+permissions:
+  contents: read
+  # only-new-issues reads the pull request diff through the API
+  pull-requests: read
+
 jobs:
   lint:
     if: github.repository == 'v2fly/v2ray-core'

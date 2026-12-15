@@ -4,6 +4,10 @@ on:
   release:
     types: [released]
 
+permissions:
+  # requestsign.sh uploads the signed Release file to the release
+  contents: write
+
 jobs:
   sign:
     runs-on: ubuntu-latest
