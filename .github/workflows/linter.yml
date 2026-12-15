@@ -40,3 +40,4 @@ jobs:
         with:
           args: --config=.github/linters/.golangci.yml
           only-new-issues: true
+# tmp: second push so only-new-issues has a push diff
